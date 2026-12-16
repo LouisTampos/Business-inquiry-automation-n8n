@@ -2,7 +2,7 @@
 
 ## 1. Purpose
 
-This document defines how the ClearNest Home Services automation will be tested.
+This document defines how the ClearNest Home Services automation is tested.
 
 The goal is to verify that customer inquiries are captured, validated, stored, and processed correctly.
 
@@ -13,6 +13,7 @@ The goal is to verify that customer inquiries are captured, validated, stored, a
 - Lead storage: Google Sheets
 - Notifications: Email
 - Test information: Synthetic customer data
+- Published version: v1.0.0 - Initial Production Release
 
 ## 3. Planned Test Cases
 
@@ -32,21 +33,19 @@ The goal is to verify that customer inquiries are captured, validated, stored, a
 
 ## 4. Test Result Tracking
 
-Actual results will be recorded during implementation.
-
 | Test ID | Actual Result | Status | Evidence |
 |---|---|---|---|
-| TC-01 | Pending | Not tested | Pending |
-| TC-02 | Pending | Not tested | Pending |
-| TC-03 | Pending | Not tested | Pending |
-| TC-04 | Pending | Not tested | Pending |
-| TC-05 | Pending | Not tested | Pending |
-| TC-06 | Pending | Not tested | Pending |
-| TC-07 | Pending | Not tested | Pending |
-| TC-08 | Pending | Not tested | Pending |
-| TC-09 | Pending | Not tested | Pending |
-| TC-10 | Pending | Not tested | Pending |
-| TC-11 | Pending | Not tested | Pending |
+| TC-01 | Complete valid inquiry successfully processed and stored. | Passed | Production execution evidence to be archived |
+| TC-02 | Missing-name scenario has not yet been verified against this test plan. | Not tested | Pending |
+| TC-03 | Invalid-email scenario has not yet been verified against this test plan. | Not tested | Pending |
+| TC-04 | Inquiry without an optional phone number was accepted. | Passed | Existing Stage 11 test evidence |
+| TC-05 | Two identical submissions from Ethan Carter were accepted. Both production executions succeeded and both records appeared in Google Sheets. Duplicate prevention is not implemented. | Tested — limitation identified | Executions #168 and #169 |
+| TC-06 | Valid inquiry acknowledgement email was successfully tested. | Passed | Existing Stage 8 email test evidence |
+| TC-07 | No-consent scenario has not yet been verified against this test plan. | Not tested | Pending |
+| TC-08 | Disabled acknowledgement scenario has not yet been verified against this test plan. | Not tested | Pending |
+| TC-09 | Business owner received the review notification for an inquiry requiring manual review. | Passed | Existing Stage 9/11 test evidence |
+| TC-10 | Google Sheets failure scenario has not yet been tested. | Not tested | Pending |
+| TC-11 | Multiple different inquiries have not yet been formally verified against this test case. | Not tested | Pending |
 
 ## 5. Testing Rules
 
@@ -61,10 +60,18 @@ Actual results will be recorded during implementation.
 
 Testing is complete when all planned test cases have been executed, failures have been investigated, required corrections have been made, and supporting evidence has been recorded.
 
+Known limitations must be documented even when the workflow successfully completes a test.
+
 ## 7. Current Testing Status
 
-**Status:** Not started.
+**Status:** In progress.
 
-Testing will begin after the workflow has been implemented.
+The initial production release, v1.0.0, has been published.
 
-This document is a planned test specification, not evidence that the automation has already passed these tests.
+Several test cases have been successfully verified. TC-05 identified a duplicate-handling limitation: identical inquiries are accepted and recorded as separate entries.
+
+TC-10, the storage or integration failure test, is the next scheduled test.
+
+Other test cases remain pending verification against the original test plan.
+
+Testing will be considered complete only after all planned cases have been executed and their results documented.
