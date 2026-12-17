@@ -4,129 +4,169 @@
 
 This workflow automates customer inquiry processing for ClearNest Home Services.
 
-It uses n8n to receive inquiries, validate information, store leads, notify the business owner, and conditionally acknowledge customers.
+It uses n8n to receive inquiries through a webhook, normalize submitted information, validate required fields, categorize requests, store leads, and send notifications.
+
+Valid inquiries follow the lead-processing path, while incomplete inquiries are routed for manual review.
 
 ## 2. Workflow Stages
 
 ### Stage 1 — Customer Inquiry Submission
 
-A customer submits an inquiry through the online form.
+A customer submits an inquiry through the connected form or webhook source.
 
 Information collected:
 - Customer name
 - Email address
 - Phone number (optional)
+- Company (optional)
 - Service requested
 - Message
 - Email consent
+- Submission timestamp
 
 **Purpose:** Collect customer information in a consistent format.
 
-### Stage 2 — Receive Submission
+### Stage 2 — Receive and Normalize Submission
 
-n8n receives the submitted form data and starts the workflow.
+n8n receives the submitted data through a webhook.
 
-**Purpose:** Eliminate manual copying of customer information.
+The workflow normalizes incoming fields, including trimming unnecessary whitespace and preparing the information for processing.
 
-### Stage 3 — Validate Information
+**Purpose:** Ensure incoming information follows a consistent structure.
 
-The workflow checks:
-- Required fields are present.
-- Email address has a valid format.
-- Submitted information follows expected rules.
+### Stage 3 — Validate Required Information
 
-**Purpose:** Prevent incomplete or invalid submissions from being treated as valid leads.
+The workflow checks whether these required fields are present:
+- Customer name
+- Email address
+- Service requested
+- Message
 
-### Stage 4 — Classify Inquiry
+Phone number is optional.
 
-The workflow determines whether the inquiry is valid or requires manual review.
+Submissions missing one or more required fields are routed for manual review.
 
-**Purpose:** Ensure problematic submissions are flagged instead of silently discarded.
+**Purpose:** Prevent incomplete submissions from being processed as valid leads.
 
-### Stage 5 — Duplicate Protection
+### Stage 4 — Categorize and Route Inquiry
 
-The workflow checks whether an inquiry has already been processed using a defined unique identifier.
+The workflow assigns a category based on the requested service.
 
-**Purpose:** Reduce accidental duplicate records.
+It then routes the inquiry into one of two paths:
+
+- **Valid Lead:** Required fields are present.
+- **Needs Review:** One or more required fields are missing.
+
+**Purpose:** Organize inquiries and identify submissions that need human attention.
+
+### Stage 5 — Duplicate Submission Handling
+
+Duplicate prevention is not implemented in Version 1.
+
+During testing, two identical submissions were accepted and stored as separate records.
+
+**Purpose:** Document the current limitation and identify duplicate prevention as a potential future improvement.
 
 ### Stage 6 — Store Lead
 
-The workflow records the inquiry in Google Sheets.
+The workflow records inquiry information in Google Sheets.
 
-Valid leads and review-required submissions are handled according to their classification.
+The main tracking sheet is `Business Inquiry Lead Tracker`.
+
+Submissions requiring manual review are also recorded in the `Review Log` tab.
+
+Lead records include tracking fields such as:
+- Status
+- Priority
+- Review status
+- Review reason
+- Assigned owner
+- Follow-up date
+- Follow-up notes
 
 **Purpose:** Maintain a centralized and traceable record of customer inquiries.
 
 ### Stage 7 — Notify Business Owner
 
-The owner receives an email containing:
-- Customer name
-- Email address
-- Phone number, if provided
-- Requested service
-- Customer message
-- Lead status
-- Submission date and time
-- Tracking sheet link
+The workflow sends owner notifications based on the inquiry path.
 
-**Purpose:** Make new inquiries visible and actionable.
+- Valid leads trigger a new-lead notification.
+- Inquiries requiring manual review trigger a review notification.
+
+**Purpose:** Make incoming inquiries visible and actionable.
 
 ### Stage 8 — Customer Acknowledgement
 
-An acknowledgement email is sent only when:
-- Required customer information is valid.
-- The customer has provided the required consent.
-- Customer acknowledgement sending is enabled.
+An acknowledgement email is sent to the customer through the valid-lead path.
 
-**Purpose:** Confirm receipt without sending unauthorized or inappropriate emails.
+The email confirms that the business has received the inquiry.
+
+**Purpose:** Provide customers with confirmation that their submission was received.
 
 ### Stage 9 — Error Handling
 
-Unexpected workflow failures are logged or reported.
+Email failures are handled using the configured error output and recorded in the `Email Errors` Google Sheets tab.
 
-**Purpose:** Make failures visible and support troubleshooting.
+Google Sheets integration failures can stop workflow execution. These failures must be investigated and the affected configuration or integration restored.
+
+**Purpose:** Make integration failures visible and support troubleshooting.
 
 ## 3. High-Level Workflow
 
-Customer Form
+Customer Inquiry
 ↓
-n8n Receives Submission
+Webhook Receives Submission
 ↓
-Validate Information
+Normalize Incoming Data
 ↓
-Classify Inquiry
+Validate Required Fields
 ↓
-Check for Duplicate
+Categorize and Route Inquiry
 ↓
-Store Lead
-↓
-Notify Business Owner
-↓
-Check Customer Acknowledgement Conditions
-↓
-Send Acknowledgement When Eligible
+Valid Lead or Needs Review
 
-Incomplete or problematic submissions follow a review path.
+**Valid Lead Path:**
+- Store lead in Google Sheets.
+- Send customer acknowledgement.
+- Notify business owner.
+
+**Needs Review Path:**
+- Record inquiry in the review log.
+- Notify business owner for manual review.
+
+**Error Handling:**
+- Record customer email failures in the Email Errors tab.
+- Investigate Google Sheets failures and restore the integration when necessary.
 
 ## 4. Important Design Principles
 
 - Never silently discard an inquiry.
 - Do not guess missing information.
-- Prevent accidental duplicate processing.
 - Separate valid inquiries from review-required submissions.
 - Protect customer information.
 - Make notifications actionable.
 - Make workflow failures visible.
 - Keep the business owner in control of lead follow-up.
+- Document limitations honestly.
 
 ## 5. Expected Result
 
-The business receives organized, traceable customer inquiries without manually transferring every submission.
+The business receives organized and traceable customer inquiries without manually transferring every submission.
 
-The owner can review inquiries, contact customers, and update lead statuses.
+The owner can review inquiries, contact customers, update lead statuses, and manage follow-up information through Google Sheets.
 
-## 6. Implementation Status
+## 6. Known Limitations
 
-This document describes the intended workflow design.
+- Duplicate submissions are currently accepted as separate records.
+- Automated duplicate prevention is not implemented.
+- Google Sheets failures can stop workflow execution.
+- Automatic recovery or alternative lead storage is not implemented.
+- Follow-up reminders are not automated in Version 1.
 
-Actual n8n node configuration, branching, integrations, and execution behavior must be verified during implementation and testing.
+## 7. Implementation Status
+
+Version 1.0.0 has been implemented and tested using synthetic customer information.
+
+The workflow includes webhook intake, data normalization, required-field validation, categorization, lead tracking, customer acknowledgement, owner notifications, and email failure logging.
+
+End-to-end testing is documented in `docs/test-plan.md`.
