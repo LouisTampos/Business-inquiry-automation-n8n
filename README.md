@@ -143,3 +143,41 @@ The integration must be investigated and restored before normal processing can r
 The business owner remains responsible for reviewing incomplete inquiries, contacting customers when necessary, updating lead statuses, and managing follow-up information.
 
 The automation assists with repetitive processing but does not replace human judgment.
+
+## Privacy and Security
+
+### Data Collected
+
+The workflow processes the following customer inquiry information:
+
+- Customer name
+- Email address
+- Phone number (optional)
+- Company (optional)
+- Requested service
+- Inquiry message
+- Submission timestamp
+- Email consent
+
+The workflow also maintains operational information such as lead status, priority, review status, review reason, assigned owner, and follow-up notes.
+
+### Data Storage
+
+- Google Sheets stores inquiry records and lead-management information.
+- The `Review Log` tab stores inquiries requiring manual review.
+- The `Email Errors` tab records customer acknowledgement email failures.
+- n8n processes the submitted information during workflow execution.
+
+### Security Practices
+
+- Use n8n credential management for external integrations.
+- Never hardcode API keys, passwords, or access tokens into workflow nodes.
+- Use synthetic customer information for demonstrations and testing.
+- Do not publish real customer records, credentials, or private information.
+- Review workflow exports and screenshots before uploading them to GitHub.
+- Restrict access to Google Sheets and connected accounts to authorized users.
+- Treat production webhook URLs as sensitive access points.
+
+### Privacy Considerations
+
+This project is a demonstration using synthetic customer information. Anyone adapting it for real customer inquiries must establish appropriate data retention, access control, consent, and privacy procedures before deployment.
