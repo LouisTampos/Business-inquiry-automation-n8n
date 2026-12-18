@@ -181,3 +181,42 @@ The workflow also maintains operational information such as lead status, priorit
 ### Privacy Considerations
 
 This project is a demonstration using synthetic customer information. Anyone adapting it for real customer inquiries must establish appropriate data retention, access control, consent, and privacy procedures before deployment.
+
+## Limitations
+
+The current Version 1.0.0 implementation has the following limitations:
+
+1. **Local Hosting:** n8n runs through Docker on a local computer. It is not an always-on production deployment.
+2. **Data Storage:** Google Sheets is suitable for a demonstration and small-scale prototype. Larger workloads may require a database and stronger access controls.
+3. **Rule-Based Categorization:** Service categorization uses predefined rules and may not correctly interpret every customer inquiry. Human judgment may still be required.
+4. **Duplicate Submissions:** Duplicate inquiries can be accepted and stored as separate records. Automated duplicate prevention is not implemented.
+5. **Email Dependencies:** Automated email delivery depends on valid connected credentials and the availability of the email provider.
+6. **Integration Failures:** Google Sheets failures can stop workflow execution. Automatic recovery and alternative storage are not implemented.
+7. **Production Readiness:** Testing uses synthetic customer data and does not establish that the workflow is ready for production business use.
+
+## Future Improvements
+
+Potential improvements for future versions include:
+
+- Implement duplicate detection using a defined unique identifier.
+- Move lead storage from Google Sheets to PostgreSQL or another suitable database.
+- Introduce stronger access controls and data-retention policies.
+- Improve email and integration failure recovery.
+- Add automated follow-up reminders.
+- Introduce more flexible inquiry categorization.
+- Deploy n8n to a reliable hosted environment with appropriate monitoring and security.
+- Add workflow monitoring and operational reporting.
+
+These improvements would help evolve the project from a local automation prototype into a more scalable business automation solution.
+
+## Project Status
+
+**Version:** 1.0.0 — Initial Production Release
+
+**Implementation:** Completed
+
+**End-to-end testing:** Completed
+
+**Documentation and portfolio evidence:** Completed
+
+This project demonstrates practical workflow automation, API/webhook-based data intake, validation, conditional routing, third-party integrations, error handling, and technical documentation.
