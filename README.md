@@ -39,6 +39,10 @@ Customer Inquiry → Webhook → Data Normalization → Required-Field Validatio
 
 Email failures are recorded separately for troubleshooting. Google Sheets failures can stop workflow execution.
 
+### Workflow Screenshot
+
+![ClearNest Home Services n8n Workflow](https://github.com/LouisTampos/Business-inquiry-automation-n8n/blob/main/screenshots/project-01-full-workflow.png)
+
 ### Workflow Components
 
 1. **Inquiry Intake:** Receives customer submissions through the n8n Webhook.
