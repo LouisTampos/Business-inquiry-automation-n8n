@@ -93,3 +93,53 @@ The demonstration uses synthetic customer information to show:
 - Email failure logging.
 
 The screenshots in the `screenshots/` directory provide visual evidence of the workflow and its test results.
+
+
+## Testing Strategy and Results
+
+The workflow was tested using synthetic customer information and controlled integration failures.
+
+The end-to-end test plan covers the following scenarios:
+
+| Test ID | Scenario | Result |
+|---|---|---|
+| T01 | Valid lead submission | Passed |
+| T02 | Missing email | Passed |
+| T03 | Missing service | Passed |
+| T04 | Optional phone left blank | Passed |
+| T05 | Long customer message | Passed |
+| T06 | Special characters in submitted data | Passed |
+| T07 | Duplicate submission | Limitation identified |
+| T08 | Customer email failure | Passed |
+| T09 | Google Sheets integration failure | Failure reproduced and configuration restored |
+| T10 | Manual-review owner notification | Passed |
+
+Detailed test procedures and observations are documented in `docs/test-plan.md`.
+
+## Failure Handling and Human Review
+
+The workflow includes separate handling for incomplete inquiries and email failures.
+
+### Manual Review
+
+Submissions missing required information are routed to the manual-review path instead of being processed as valid leads.
+
+These inquiries are recorded in the `Review Log` Google Sheets tab, with a review status and reason. The business owner receives a notification so the inquiry can be investigated.
+
+### Email Failure Handling
+
+Customer acknowledgement email failures are handled through the configured error output and recorded in the `Email Errors` tab.
+
+This allows email delivery problems to be identified without silently losing the error information.
+
+### Google Sheets Integration Failure
+
+Google Sheets integration failures can stop workflow execution. A controlled failure test confirmed that the affected execution fails and downstream email notifications do not execute.
+
+The integration must be investigated and restored before normal processing can resume.
+
+## Human Oversight
+
+The business owner remains responsible for reviewing incomplete inquiries, contacting customers when necessary, updating lead statuses, and managing follow-up information.
+
+The automation assists with repetitive processing but does not replace human judgment.
