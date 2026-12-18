@@ -49,3 +49,47 @@ Email failures are recorded separately for troubleshooting. Google Sheets failur
 6. **Customer Communication:** Sends acknowledgement emails through the valid-lead path.
 7. **Owner Notifications:** Notifies the business owner about new leads and inquiries requiring review.
 8. **Error Handling:** Records email failures and makes integration problems visible for troubleshooting.
+
+## Setup Prerequisites
+
+To run this project locally, the following are required:
+
+- Docker Desktop
+- n8n running in Docker
+- Web browser
+- Google account with Google Sheets access
+- Gmail account with appropriate n8n credentials
+- Exported workflow JSON from `workflow-exports/`
+
+## Running the Demo Locally
+
+1. Install and start Docker Desktop.
+2. Start the n8n container.
+3. Open `http://localhost:5678` in your browser.
+4. Import `workflow-exports/project-01-lead-intake-v1.json` into n8n.
+5. Configure your own Google Sheets and Gmail credentials.
+6. Create or configure the required Google Sheets tabs:
+   - `Business Inquiry Lead Tracker`
+   - `Review Log`
+   - `Email Errors`
+7. Verify the spreadsheet document references and column mappings.
+8. Review the Webhook configuration.
+9. Test the workflow using synthetic customer information.
+10. Publish the workflow when ready to test the production webhook.
+
+**Important:** Importing the workflow does not automatically configure external credentials or provide access to the original Google Sheets document. Use your own test accounts and configuration.
+
+## Demonstration
+
+The demonstration uses synthetic customer information to show:
+
+- Successful inquiry submission.
+- Required-field validation.
+- Valid lead processing.
+- Manual-review routing.
+- Google Sheets lead tracking.
+- Customer acknowledgement emails.
+- Business-owner notifications.
+- Email failure logging.
+
+The screenshots in the `screenshots/` directory provide visual evidence of the workflow and its test results.
